@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Notes App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="auth">
+        <h2>📝 Smart Notes</h2>
+        <form id="authForm" autocomplete="on">
+            <input type="text" id="username" name="username" placeholder="Username" maxlength="100" autocomplete="username">
+            <input type="password" id="password" name="password" placeholder="Password" maxlength="100" autocomplete="current-password">
+            <div id="message" style="text-align: center; margin-bottom: 15px; color: #28a745; display: none;"></div>
+            <button type="button" onclick="signup()">Signup</button>
+            <button type="button" onclick="login()">Login</button>
+        </form>
+    </div>
+
+    <div class="container" id="notes" style="display:none;">
+        <div class="top">
+            <h2>My Dashboard</h2>
+            <div>
+                <button onclick="toggleDark()" id="darkToggle">🌙</button>
+                <button class="logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <input type="text" id="search" placeholder="🔍 Search notes..." oninput="loadNotes()">
+
+        <div class="add-note">
+            <textarea id="noteText" placeholder="Write your note..."></textarea>
+            <select id="mood">
+                <option value="">😀 Mood</option>
+                <option value="😊">😊 Happy</option>
+                <option value="😢">😢 Sad</option>
+                <option value="😡">😡 Angry</option>
+                <option value="😴">😴 Tired</option>
+                <option value="🤩">🤩 Excited</option>
+            </select>
+            <div class="star-rating" id="energyStars">
+                <span class="star" data-rating="1">⭐</span>
+                <span class="star" data-rating="2">⭐</span>
+                <span class="star" data-rating="3">⭐</span>
+                <span class="star" data-rating="4">⭐</span>
+                <span class="star" data-rating="5">⭐</span>
+            </div>
+            <span id="energyValue">Energy: 0/5</span>
+            <select id="tag">
+                <option value="Study">📚 Study</option>
+                <option value="Work">💼 Work</option>
+                <option value="Personal">❤️ Personal</option>
+            </select>
+            <button onclick="addNote()">➕ Create Note</button>
+        </div>
+
+        <div class="stats">
+            <span id="statsActive">Active: 0</span>
+            <span id="statsTrash">Trash: 0</span>
+            <button onclick="emptyTrash()" id="emptyTrashBtn" style="display:none;">🗑️ Empty Trash</button>
+        </div>
+
+        <div id="activeNotes" class="notes-section"></div>
+        <div id="trashNotes" class="notes-section" style="display:none;">
+            <h3>🗑️ Trash (Undo available)</h3>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
