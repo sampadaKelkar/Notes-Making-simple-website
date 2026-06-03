@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moodboard Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Literata:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-dot"></span>
+      <span>Moodboard</span>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Filter by Mood</p>
+      <div class="mood-filters" id="moodFilters">
+        <button class="mood-btn active" data-mood="all">
+          <span>✦</span> All Notes
+        </button>
+        <button class="mood-btn" data-mood="focus">
+          <span>🔵</span> Focus
+        </button>
+        <button class="mood-btn" data-mood="creative">
+          <span>🟡</span> Creative
+        </button>
+        <button class="mood-btn" data-mood="calm">
+          <span>🟢</span> Calm
+        </button>
+        <button class="mood-btn" data-mood="urgent">
+          <span>🔴</span> Urgent
+        </button>
+        <button class="mood-btn" data-mood="reflective">
+          <span>🟣</span> Reflective
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Energy Level</p>
+      <div class="energy-filters" id="energyFilters">
+        <button class="energy-btn active" data-energy="all">All</button>
+        <button class="energy-btn" data-energy="high">⚡ High</button>
+        <button class="energy-btn" data-energy="medium">〜 Medium</button>
+        <button class="energy-btn" data-energy="low">◌ Low</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Priority</p>
+      <div class="energy-filters" id="priorityFilters">
+        <button class="energy-btn active" data-priority="all">All</button>
+        <button class="energy-btn" data-priority="high">🔺 High</button>
+        <button class="energy-btn" data-priority="medium">▸ Medium</button>
+        <button class="energy-btn" data-priority="low">▿ Low</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">View</p>
+      <div class="energy-filters">
+        <button class="energy-btn active" id="showAll">All</button>
+        <button class="energy-btn" id="showFavorites">★ Favorites</button>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="stats">
+        <div class="stat"><span id="totalCount">0</span><small>notes</small></div>
+        <div class="stat"><span id="favCount">0</span><small>starred</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="pageTitle">All Notes</h1>
+        <p class="page-sub" id="pageSub">Your thoughts, organized by feel</p>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search notes…">
+        </div>
+        <select class="sort-select" id="sortSelect">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="priority">By priority</option>
+          <option value="alpha">A → Z</option>
+        </select>
+        <button class="btn-new" id="openModal">+ New Note</button>
+      </div>
+    </header>
+
+    <div class="notes-grid" id="notesGrid">
+      <!-- cards injected here -->
+    </div>
+
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="empty-icon">✦</div>
+      <p>No notes here yet.</p>
+      <small>Click <strong>+ New Note</strong> to get started.</small>
+    </div>
+
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">New Note</h2>
+        <button class="modal-close" id="closeModal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field">
+          <label>Title</label>
+          <input type="text" id="noteTitle" class="input-field" placeholder="What's on your mind?">
+        </div>
+
+        <div class="field">
+          <label>Content</label>
+          <textarea id="noteContent" class="input-field textarea" placeholder="Write freely…"></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Mood</label>
+            <div class="mood-picker" id="moodPicker">
+              <button class="mpick" data-m="focus" title="Focus">🔵 Focus</button>
+              <button class="mpick" data-m="creative" title="Creative">🟡 Creative</button>
+              <button class="mpick" data-m="calm" title="Calm">🟢 Calm</button>
+              <button class="mpick" data-m="urgent" title="Urgent">🔴 Urgent</button>
+              <button class="mpick" data-m="reflective" title="Reflective">🟣 Reflective</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Energy</label>
+            <div class="mood-picker" id="energyPicker">
+              <button class="mpick" data-e="high">⚡ High</button>
+              <button class="mpick" data-e="medium">〜 Medium</button>
+              <button class="mpick" data-e="low">◌ Low</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Priority</label>
+          <div class="mood-picker" id="priorityPicker">
+            <button class="mpick" data-p="high">🔺 High</button>
+            <button class="mpick" data-p="medium">▸ Medium</button>
+            <button class="mpick" data-p="low">▿ Low</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Tags <small style="color:var(--muted)">(comma separated)</small></label>
+          <input type="text" id="noteTags" class="input-field" placeholder="study, ideas, work…">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" id="cancelModal">Cancel</button>
+        <button class="btn-save" id="saveNote">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM -->
+  <div class="modal-overlay" id="deleteOverlay" style="display:none;">
+    <div class="modal confirm-modal">
+      <p style="font-size:1.1rem;font-weight:600;margin-bottom:10px;">Delete this note?</p>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:24px;">This action can't be undone.</p>
+      <div style="display:flex;gap:12px;justify-content:flex-end;">
+        <button class="btn-cancel" id="cancelDelete">Cancel</button>
+        <button class="btn-delete-confirm" id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
